@@ -6,4 +6,4 @@
 
 # An instruction set from a description. hls-isa writes isa-setjmp.S; the C flags
 # of the cross file say where it is (-I).
-src_machine = files('setjmp.S')
+src_machine = files('setjmp.S', 'tls.c')

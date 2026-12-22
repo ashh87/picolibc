@@ -290,6 +290,10 @@ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 #define __IEEE_LITTLE_ENDIAN
 #endif
 
+#ifdef __isa__
+#define __IEEE_LITTLE_ENDIAN
+#endif
+
 #ifdef __lm32__
 #define __IEEE_BIG_ENDIAN
 #endif

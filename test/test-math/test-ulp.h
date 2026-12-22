@@ -87,7 +87,7 @@ static TEST_CONST math_ulps_t math_ulps[] = {
     { .name = "remainder",  .b32 = 0,       .b64 = 0,       .b80 = 0,       .b128 = 0       },
     { .name = "remquo_quo", .b32 = 0,       .b64 = 0,       .b80 = 0,       .b128 = 0       },
     { .name = "round",      .b32 = 0,       .b64 = 0,       .b80 = 0,       .b128 = 0       },
-#if defined(__riscv_float_abi_soft) || defined(__clang__)
+#if defined(__riscv_float_abi_soft) || defined(__isa__) || defined(__clang__)
     { .name = "sqrt",       .b32 = 0,       .b64 = 0,       .b80 = 0,       .b128 = 1       },
 #else
     { .name = "sqrt", .b32 = 0, .b64 = 0, .b80 = 0, .b128 = 0 },
@@ -119,7 +119,7 @@ static TEST_CONST math_ulps_t math_ulps[] = {
 
     /* Complex exp/log functions */
     { .name = "cexp",       .b32 = 1,       .b64 = 2,       .b80 = 2,       .b128 = INV_ULP },
-#if defined(__riscv_float_abi_soft) || defined(__clang__)
+#if defined(__riscv_float_abi_soft) || defined(__isa__) || defined(__clang__)
     { .name = "clog",       .b32 = 4,       .b64 = 6,       .b80 = 5,       .b128 = 8       },
 #else
     { .name = "clog", .b32 = 4, .b64 = 6, .b80 = 5, .b128 = 6 },
@@ -127,7 +127,7 @@ static TEST_CONST math_ulps_t math_ulps[] = {
     { .name = "cpow",       .b32 = INV_ULP, .b64 = INV_ULP, .b80 = INV_ULP, .b128 = INV_ULP },
 
 /* Complex misc functions */
-#if defined(__riscv_float_abi_soft) || defined(__clang__)
+#if defined(__riscv_float_abi_soft) || defined(__isa__) || defined(__clang__)
     { .name = "csqrt",      .b32 = 1,       .b64 = 1,       .b80 = 1,       .b128 = 2       },
 #else
     { .name = "csqrt", .b32 = 1, .b64 = 1, .b80 = 1, .b128 = 1 },

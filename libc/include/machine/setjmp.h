@@ -369,6 +369,11 @@ _BEGIN_STD_C
 #define _JBLEN 64
 #endif
 
+#ifdef __isa__
+/* What a function keeps for its caller: the compiler knows how many. */
+#define _JBLEN __isa_saved_registers__
+#endif
+
 #ifdef __lm32__
 #define _JBLEN 19
 #endif

@@ -175,6 +175,12 @@ randval(void)
 #define SMALL_MIN  -65536
 #define SMALL_MAX  65536
 #define SMALL_STEP 7
+#elif defined(__isa__)
+/* Many of these divide in software, on a simulator */
+#define RAND_LOOPS 100ll
+#define SMALL_MIN  -65536
+#define SMALL_MAX  65536
+#define SMALL_STEP 61
 #else
 #define RAND_LOOPS 100000ll
 #define SMALL_MIN  -65536

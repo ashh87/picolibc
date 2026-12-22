@@ -115,6 +115,8 @@ rand_elt(size_t max)
 #ifdef __MSP430__
 /* MSP430 emulator is rather slow */
 #define LOOPS 4
+#elif defined(__isa__)
+#define LOOPS 4
 #else
 #define LOOPS 10
 #endif

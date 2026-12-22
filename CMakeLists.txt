@@ -57,6 +57,14 @@ if(${CMAKE_SYSTEM_PROCESSOR} STREQUAL "i686" OR
   set(CMAKE_SYSTEM_PROCESSOR "x86")
 endif()
 
+# A compiler for an instruction set from a description says so, whatever the
+# project calls the processor.
+execute_process(COMMAND ${CMAKE_C_COMPILER} -dM -E -x c /dev/null
+  OUTPUT_VARIABLE compiler_macros ERROR_QUIET)
+if("${compiler_macros}" MATCHES "#define __isa__ ")
+  set(CMAKE_SYSTEM_PROCESSOR "isa")
+endif()
+
 if(ZEPHYR_BASE)
   if(NOT CONFIG_PICOLIBC_USE_MODULE)
     return()

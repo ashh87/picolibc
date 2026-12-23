@@ -2208,8 +2208,26 @@ if has_os_fallback
   oslib_spec+=' -l@0@'.format(libfallback_name)
 endif
 
+# The headers of a C++ library include those of the same name that come after
+# them. So where they are known, they come first, and the compiler's own C++
+# headers, which are for some other C library, are not used.
+specs_isystem_cpp = specs_isystem
+specs_isystem_cxx = specs_isystem
+specs_cxx_includedir = get_option('specs-cxx-includedir')
+if specs_cxx_includedir != '' and not system_libc
+  cxx_dir = specs_prefix_format.format(specs_cxx_includedir)
+  specs_isystem_cpp = ('%{,c++|,c++-header|,c++-system-header|,c++-user-header:;:' +
+		       specs_isystem + '}')
+  specs_isystem_cxx = '-nostdinc++'
+  foreach dir : [cxx_dir, cxx_dir / gcc_dumpmachine / '%M', cxx_dir / 'backward']
+    specs_isystem_cxx += ' -isystem ' + dir
+  endforeach
+  specs_isystem_cxx += ' ' + specs_isystem
+endif
+
 specs_data = configuration_data()
-specs_data.set('SPECS_ISYSTEM', specs_isystem)
+specs_data.set('SPECS_ISYSTEM_CPP', specs_isystem_cpp)
+specs_data.set('SPECS_ISYSTEM_CXX', specs_isystem_cxx)
 specs_data.set('SPECS_LIBGCC_PATH', specs_libgccpath)
 specs_data.set('SPECS_LIBPATH', specs_libpath)
 specs_data.set('SPECS_STARTFILE', specs_startfile)

@@ -72,6 +72,8 @@ option('build-type-subdir', type: 'string',
        description: 'Build-type subdir. Also skips installing .specs file')
 option('specsdir', type: 'string',
        description: 'Installation directory for .specs file')
+option('specs-cxx-includedir', type: 'string', value: '',
+       description: 'Headers of a C++ library that is compiled for this one, relative to the prefix; %(version) is that of the compiler')
 option('sysroot-install', type: 'boolean', value: false,
        description: 'Install in gcc sysroot')
 option('sysroot-install-skip-checks', type: 'boolean', value: false,

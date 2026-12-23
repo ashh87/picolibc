@@ -5,13 +5,13 @@
 %rename cc1plus	picolibc_cc1plus
 
 *cpp:
-@SPECS_ISYSTEM@ %{-printf=*: -D_PICOLIBC_PRINTF='%*'} %{-scanf=*: -D_PICOLIBC_SCANF='%*'} %(picolibc_cpp)
+@SPECS_ISYSTEM_CPP@ %{-printf=*: -D_PICOLIBC_PRINTF='%*'} %{-scanf=*: -D_PICOLIBC_SCANF='%*'} %(picolibc_cpp)
 
 *cc1:
 @TLSMODEL@ @STACKGUARD@ @CC1_SPEC@ %(picolibc_cc1)
 
 *cc1plus:
-@SPECS_ISYSTEM@ @TLSMODEL@ @STACKGUARD@ @CC1_SPEC@ @CC1PLUS_SPEC@ %(picolibc_cc1plus)
+@SPECS_ISYSTEM_CXX@ @TLSMODEL@ @STACKGUARD@ @CC1_SPEC@ @CC1PLUS_SPEC@ %(picolibc_cc1plus)
 
 *link_libgcc:
 @SPECS_LIBGCC_PATH@ %(picolibc_link_libgcc)

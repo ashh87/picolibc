@@ -4,13 +4,13 @@
 %rename cc1plus	picolibc_cc1plus
 
 *cpp:
-@SPECS_ISYSTEM@ %(picolibc_cpp)
+@SPECS_ISYSTEM_CPP@ %(picolibc_cpp)
 
 *cc1:
 @TLSMODEL@ @STACKGUARD@ @CC1_SPEC@ %(picolibc_cc1)
 
 *cc1plus:
-@SPECS_ISYSTEM@ @TLSMODEL@ @STACKGUARD@ @CC1_SPEC@ @CC1PLUS_SPEC@ %(picolibc_cc1plus)
+@SPECS_ISYSTEM_CXX@ @TLSMODEL@ @STACKGUARD@ @CC1_SPEC@ @CC1PLUS_SPEC@ %(picolibc_cc1plus)
 
 *link:
 @SPECS_PRINTF@ @SPECS_LIBPATH@ @LINK_SPEC@ %(picolibc_link)

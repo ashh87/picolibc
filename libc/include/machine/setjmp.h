@@ -371,7 +371,12 @@ _BEGIN_STD_C
 
 #ifdef __isa__
 /* What a function keeps for its caller: the compiler knows how many. */
+#ifdef __isa_float_abi_hard__ /* with registers for floating point, aligned */
+#define _JBTYPE double
+#define _JBLEN ((__isa_saved_registers__ + 1) / 2)
+#else
 #define _JBLEN __isa_saved_registers__
+#endif
 #endif
 
 #ifdef __lm32__

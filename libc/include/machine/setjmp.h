@@ -373,7 +373,7 @@ _BEGIN_STD_C
 /* What a function keeps for its caller: the compiler knows how many. */
 #ifdef __isa_float_abi_hard__ /* with registers for floating point, aligned */
 #define _JBTYPE double
-#define _JBLEN ((__isa_saved_registers__ + 1) / 2)
+#define _JBLEN ((__isa_saved_registers__ * __SIZEOF_LONG__ + 7) / 8)
 #else
 #define _JBTYPE unsigned long
 #define _JBLEN __isa_saved_registers__

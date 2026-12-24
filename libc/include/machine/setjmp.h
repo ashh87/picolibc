@@ -375,6 +375,7 @@ _BEGIN_STD_C
 #define _JBTYPE double
 #define _JBLEN ((__isa_saved_registers__ + 1) / 2)
 #else
+#define _JBTYPE unsigned long
 #define _JBLEN __isa_saved_registers__
 #endif
 #endif
